@@ -1,0 +1,586 @@
+/**
+ * Admin CSS for AI Product Creator
+ * 
+ * @package AI_Product_Creator
+ * @since 1.0.0
+ */
+
+/* Main Admin Layout */
+.apc-admin-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.apc-form-container {
+    flex: 2;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.apc-sidebar {
+    flex: 1;
+    max-width: 300px;
+}
+
+/* Info Boxes */
+.apc-info-box,
+.apc-stats-box {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    margin-bottom: 20px;
+}
+
+.apc-info-box h3,
+.apc-stats-box h3 {
+    margin-top: 0;
+    color: #1d2327;
+    font-size: 16px;
+}
+
+.apc-info-box ol {
+    margin-left: 0;
+    padding-left: 20px;
+}
+
+.apc-info-box li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+/* Preview Section */
+.apc-preview-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+}
+
+.apc-preview-section h3 {
+    margin-top: 0;
+    color: #1d2327;
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 10px;
+}
+
+.apc-description-preview,
+.apc-image-preview {
+    margin-bottom: 20px;
+}
+
+.apc-description-preview h4,
+.apc-image-preview h4 {
+    margin-bottom: 10px;
+    color: #1d2327;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.apc-description-content {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #e1e1e1;
+    border-radius: 3px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Image Gallery */
+.apc-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.apc-image-item {
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.apc-image-item:hover {
+    border-color: #0073aa;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.apc-image-select {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.apc-image-select:hover {
+    opacity: 0.8;
+}
+
+.apc-image-select.selected {
+    border: 3px solid #0073aa;
+    opacity: 1;
+}
+
+.apc-image-info {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Modal Styles */
+.apc-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.apc-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 4px;
+    position: relative;
+}
+
+.apc-modal-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    cursor: pointer;
+}
+
+.apc-modal-close:hover,
+.apc-modal-close:focus {
+    color: #000;
+}
+
+.apc-modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.apc-modal-image {
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    padding: 15px;
+    text-align: center;
+}
+
+.apc-modal-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.apc-image-details {
+    text-align: left;
+}
+
+.apc-image-details p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* Meta Box Styles */
+.apc-meta-box p {
+    margin-bottom: 10px;
+}
+
+.apc-meta-box .button {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* Form Enhancements */
+.apc-form-container .form-table th {
+    padding-left: 0;
+    width: 200px;
+}
+
+.apc-form-container .form-table td {
+    padding-left: 0;
+}
+
+.apc-form-container fieldset label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.apc-form-container fieldset input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Button Styles */
+.apc-form-container .submit {
+    text-align: left;
+    padding-top: 20px;
+    border-top: 1px solid #e1e1e1;
+    margin-top: 20px;
+}
+
+#apc-preview-btn {
+    margin-right: 10px;
+}
+
+/* Loading States */
+.apc-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.apc-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: apc-spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes apc-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Notice Styles */
+.apc-notice {
+    margin: 15px 0;
+    padding: 12px;
+    border-left: 4px solid #0073aa;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.apc-notice.error {
+    border-left-color: #dc3232;
+}
+
+.apc-notice.success {
+    border-left-color: #46b450;
+}
+
+.apc-notice.warning {
+    border-left-color: #ffb900;
+}
+
+/* Settings Page Styles */
+.apc-settings-section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.apc-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+/* API Test Results */
+#openai-test-result,
+#image-test-result {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .apc-admin-container {
+        flex-direction: column;
+    }
+    
+    .apc-sidebar {
+        max-width: none;
+    }
+    
+    .apc-image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .apc-form-container {
+        padding: 15px;
+    }
+    
+    .apc-modal-content {
+        width: 95%;
+        margin: 2% auto;
+        padding: 15px;
+    }
+    
+    .apc-modal-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .apc-image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+    
+    .apc-form-container .form-table th,
+    .apc-form-container .form-table td {
+        display: block;
+        width: 100%;
+        padding: 5px 0;
+    }
+}
+
+/* Animation Effects */
+.apc-fade-in {
+    animation: apcFadeIn 0.3s ease-in;
+}
+
+@keyframes apcFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.apc-slide-in {
+    animation: apcSlideIn 0.3s ease-out;
+}
+
+@keyframes apcSlideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Focus States */
+.apc-image-select:focus,
+.apc-use-image:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+/* Accessibility Improvements */
+.apc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .apc-image-item {
+        border-width: 2px;
+    }
+    
+    .apc-image-select.selected {
+        border-width: 4px;
+    }
+    
+    .apc-modal-content {
+        border-width: 2px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .apc-image-select,
+    .apc-image-item,
+    .apc-spinner {
+        transition: none;
+        animation: none;
+    }
+    
+    .apc-fade-in,
+    .apc-slide-in {
+        animation: none;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .apc-form-container,
+    .apc-info-box,
+    .apc-stats-box,
+    .apc-modal-content {
+        background: #1e1e1e;
+        color: #fff;
+        border-color: #444;
+    }
+    
+    .apc-preview-section {
+        background: #2a2a2a;
+        border-color: #444;
+    }
+    
+    .apc-description-content {
+        background: #1e1e1e;
+        color: #fff;
+        border-color: #444;
+    }
+    
+    .apc-image-item {
+        background: #1e1e1e;
+        border-color: #444;
+    }
+    
+    .apc-modal-image {
+        border-color: #444;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .apc-sidebar,
+    .apc-modal,
+    .submit,
+    .button {
+        display: none;
+    }
+    
+    .apc-admin-container {
+        flex-direction: column;
+    }
+    
+    .apc-form-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+}
+
+/* Utility Classes */
+.apc-text-center { text-align: center; }
+.apc-text-left { text-align: left; }
+.apc-text-right { text-align: right; }
+
+.apc-mb-10 { margin-bottom: 10px; }
+.apc-mb-20 { margin-bottom: 20px; }
+.apc-mt-10 { margin-top: 10px; }
+.apc-mt-20 { margin-top: 20px; }
+
+.apc-p-10 { padding: 10px; }
+.apc-p-20 { padding: 20px; }
+
+.apc-border { border: 1px solid #e1e1e1; }
+.apc-border-radius { border-radius: 4px; }
+
+.apc-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.apc-shadow-lg { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+/* Status Indicators */
+.apc-status-success {
+    color: #46b450;
+}
+
+.apc-status-error {
+    color: #dc3232;
+}
+
+.apc-status-warning {
+    color: #ffb900;
+}
+
+.apc-status-info {
+    color: #0073aa;
+}
+
+/* Progress Indicators */
+.apc-progress {
+    width: 100%;
+    height: 6px;
+    background: #e1e1e1;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.apc-progress-bar {
+    height: 100%;
+    background: #0073aa;
+    transition: width 0.3s ease;
+}
+
+/* Tooltip Styles */
+.apc-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+.apc-tooltip .apc-tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.apc-tooltip:hover .apc-tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Custom Scrollbar */
+.apc-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.apc-modal-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.apc-modal-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.apc-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
