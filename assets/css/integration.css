@@ -1,0 +1,436 @@
+/**
+ * AI Product Creator Integration CSS
+ * Enhanced Creator Interface Styles
+ */
+
+.apc-creator-interface {
+    max-width: 1000px;
+    margin: 20px 0;
+}
+
+/* Progress Bar */
+.apc-progress-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.apc-step-indicator {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    background: #e0e0e0;
+    color: #666;
+    border-radius: 20px;
+    margin: 0 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.apc-step-indicator.active {
+    background: #007cba;
+    color: white;
+}
+
+.apc-step-indicator.completed {
+    background: #46b450;
+    color: white;
+}
+
+/* Step Content */
+.apc-step-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.apc-step h2 {
+    margin-top: 0;
+    color: #1d2327;
+    border-bottom: 2px solid #007cba;
+    padding-bottom: 10px;
+}
+
+/* Form Elements */
+.apc-form-group {
+    margin-bottom: 20px;
+}
+
+.apc-form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #1d2327;
+}
+
+.apc-input, .apc-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.apc-input:focus, .apc-select:focus {
+    outline: none;
+    border-color: #007cba;
+    box-shadow: 0 0 5px rgba(0, 124, 186, 0.3);
+}
+
+.required {
+    color: #dc3232;
+}
+
+/* Buttons */
+.apc-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.apc-btn-primary {
+    background: #007cba;
+    color: white;
+}
+
+.apc-btn-primary:hover {
+    background: #005a8b;
+    transform: translateY(-1px);
+}
+
+.apc-btn:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Image Grid */
+.apc-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.apc-image-selection-info {
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 4px solid #007cba;
+}
+
+.apc-image-selection-info p {
+    margin: 5px 0;
+}
+
+.selected-count {
+    font-weight: bold;
+    color: #007cba;
+}
+
+.apc-image-item {
+    border: 3px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    position: relative;
+}
+
+.apc-image-item:hover {
+    border-color: #007cba;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.apc-image-item.selected {
+    border-color: #007cba;
+    background: #f0f8ff;
+    box-shadow: 0 0 15px rgba(0, 124, 186, 0.3);
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.apc-image-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 124, 186, 0.8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apc-image-item.selected .image-overlay {
+    opacity: 1;
+}
+
+.selection-indicator {
+    background: white;
+    color: #007cba;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.apc-image-info {
+    padding: 10px;
+    font-size: 12px;
+    background: #f9f9f9;
+}
+
+.image-source {
+    font-weight: bold;
+    color: #007cba;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.image-quality, .image-dimensions {
+    color: #666;
+    margin-bottom: 2px;
+}
+
+/* Selected Images Preview */
+.selected-images-preview {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.selected-images-preview h4 {
+    margin: 0 0 10px 0;
+    color: #007cba;
+}
+
+.selected-images-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.selected-image-item {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border: 2px solid #007cba;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.selected-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-selected {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc3232;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-order {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    background: rgba(0, 124, 186, 0.9);
+    color: white;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Description Settings */
+.apc-description-settings {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.apc-settings-row {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.apc-setting {
+    flex: 1;
+}
+
+/* Description Preview */
+.apc-description-preview {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 20px 0;
+    min-height: 150px;
+    line-height: 1.6;
+}
+
+.apc-description-preview .placeholder {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    margin: 60px 0;
+}
+
+.description-content {
+    color: #333;
+}
+
+/* Step Actions */
+.apc-step-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Loading States */
+.apc-loading, .apc-loading-text {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+.apc-loading::before, .apc-loading-text::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007cba;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success Messages */
+.apc-success-message {
+    text-align: center;
+    padding: 40px;
+}
+
+.apc-success-message h2 {
+    color: #46b450;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.apc-success-actions {
+    margin-top: 20px;
+}
+
+/* Error States */
+.error {
+    color: #dc3232;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .apc-progress-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .apc-step-indicator {
+        margin: 0;
+    }
+    
+    .apc-settings-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .apc-image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+    
+    .apc-step-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .apc-step-content {
+        padding: 20px;
+    }
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+
+.hidden { display: none !important; }
+.visible { display: block !important; }

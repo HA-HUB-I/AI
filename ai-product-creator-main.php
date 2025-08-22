@@ -3,7 +3,7 @@
  * Plugin Name: AI Product Creator - Bulgarian Edition
  * Plugin URI: https://yourwebsite.com/ai-product-creator
  * Description: Създавайте WooCommerce продукти с AI-генерирани описания на български език и изображения от интернет базирани на името на продукта.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Your Name
  * License: GPL v2 or later
  * Text Domain: ai-product-creator
@@ -130,10 +130,13 @@ class AI_Product_Creator_Bulgarian_Main {
         $files = array(
             'includes/class-apc-ai-service-bulgarian.php',
             'includes/class-apc-product-creator-bulgarian.php',
-            'includes/class-apc-admin-bulgarian.php',
+            'includes/class-apc-admin-enhanced.php',
             'includes/class-apc-settings-bulgarian.php',
             'includes/class-apc-woocommerce-integration.php',
-            'includes/class-apc-image-search.php',
+        // ✅ НОВИ ФАЙЛОВЕ
+        'includes/class-apc-image-search.php',                    // Enhanced версия
+        'includes/class-apc-product-description-generator.php',   // Нов
+        'includes/class-apc-product-creator-integration.php',     // Нов
             'includes/class-apc-debug-tools.php',
             'includes/apc-hooks-documentation.php'
         );
@@ -149,29 +152,34 @@ class AI_Product_Creator_Bulgarian_Main {
         }
     }
     
-    public function init_hooks() {
-        if (class_exists('APC_Admin_Bulgarian')) {
-            new APC_Admin_Bulgarian();
-            apc_log('APC_Admin_Bulgarian initialized');
-        }
-        
-        if (class_exists('APC_Settings_Bulgarian')) {
-            new APC_Settings_Bulgarian();
-            apc_log('APC_Settings_Bulgarian initialized');
-        }
-        
-        if (class_exists('APC_WooCommerce_Integration')) {
-            new APC_WooCommerce_Integration();
-            apc_log('APC_WooCommerce_Integration initialized');
-        }
-        
-        if (class_exists('APC_Debug_Tools')) {
-            new APC_Debug_Tools();
-            apc_log('APC_Debug_Tools initialized');
-        }
-        
-        $this->init_global_functions();
+public function init_hooks() {
+    // Съществуващи инициализации...
+    if (class_exists('APC_Admin_Bulgarian')) {
+        new APC_Admin_Bulgarian();
     }
+    
+    if (class_exists('APC_Settings_Bulgarian')) {
+        new APC_Settings_Bulgarian();
+    }
+    
+    // ✅ ДОБАВИ ТЕЗИ НОВИ ИНИЦИАЛИЗАЦИИ
+    if (class_exists('APC_Admin_Enhanced')) {
+        new APC_Admin_Enhanced();
+        apc_log('APC_Admin_Enhanced initialized');
+    }
+    
+    if (class_exists('APC_Product_Creator_Integration')) {
+        new APC_Product_Creator_Integration();
+        apc_log('APC_Product_Creator_Integration initialized');
+    }
+    
+    // Съществуващи...
+    if (class_exists('APC_WooCommerce_Integration')) {
+        new APC_WooCommerce_Integration();
+    }
+    
+    $this->init_global_functions();
+}
     
     private function init_global_functions() {
         if (!function_exists('apc_generate_description')) {
